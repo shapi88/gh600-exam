@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph AgentSession["Agent Session (Runtime Hooks)"]
+        direction TB
+        A1([Agent starts]) --> H1["BeforeToolCall hook"]
+        H1 --> T1["Tool executes"]
+        T1 --> H2["AfterToolCall hook"]
+        H2 --> H3["BeforeFileWrite hook"]
+        H3 --> F1["File write"]
+        F1 --> F2["File saved"]
+        F2 --> H4["AfterFileEdit hook"]
+        H4 --> C1["Shell command queued"]
+        C1 --> H5["BeforeCommandExecution hook"]
+        H5 --> C2["Command runs"]
+    end
+
+    subgraph GitHubControls["GitHub Repository Controls (Workflow Triggers)"]
+        direction TB
+        G1([Agent commits]) --> G2["git push"]
+        G2 --> G3["Push trigger → GitHub Actions"]
+        G3 --> G4["Required status checks"]
+        G4 --> G5["PR created → Pull Request trigger"]
+        G5 --> G6["CODEOWNERS review request"]
+        G6 --> G7["Environment approval gate"]
+        G7 --> G8([Merge to main])
+    end
+
+    C2 -->|"commit + push"| G1
+
+    style AgentSession fill:#e8f5e9,stroke:#43a047
+    style GitHubControls fill:#e3f2fd,stroke:#1e88e5
