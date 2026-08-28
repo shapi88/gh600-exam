@@ -180,4 +180,4 @@ Each deep-dive file is a companion to its topic. It links every concept to the a
 | 3 | Memory, state, execution control, retries, resumability, observability | 6-8 hrs | Memory strategy table, state diagram, incident playbook for stuck/failed runs |
 | 4 | Evaluation, error analysis, prompt tuning, multi-agent coordination | 8-10 hrs | Eval rubric, failure taxonomy, planner/executor/reviewer workflow examples |
 | 5 | Guardrails, accountability, governance, end-to-end review, mock exam drills | 8-10 hrs | Full mock runbook, 30-question self-test, final cheat sheet |
-| 6 | Agent hooks, lifecycle controls, hook vs. platform governance, hybrid model | 4-6 hrs | Hook-to-platform mapping table, hybrid governance diagram, 5 practice questions |
+| 7 | Agent hooks, lifecycle controls, hook vs. platform governance, hybrid model | 4-6 hrs | Hook-to-platform mapping table, hybrid governance diagram, 5 practice questions |

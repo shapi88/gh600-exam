@@ -33,6 +33,7 @@ Agent hooks fire at specific points in the agent's execution cycle. The table be
 **Add hook stop conditions to `copilot-instructions.md`:**
 
 ```bash
+git checkout -b feat/hook-stop-conditions
 cat >> .github/copilot-instructions.md << 'EOF'
 
 ## Agent hook stop conditions
@@ -45,8 +46,10 @@ EOF
 
 git add .github/copilot-instructions.md
 git commit -m "Add hook stop conditions to copilot-instructions.md (Lab 07)"
-git push origin main
+git push origin feat/hook-stop-conditions
 ```
+
+Open a PR from `feat/hook-stop-conditions` into `main`. Merge after human review.
 
 ---
 
@@ -103,8 +106,10 @@ EOF
 
 git add .github/workflows/validate-agent-pr.yml
 git commit -m "Add validate-agent-pr workflow (Lab 07)"
-git push origin main
+git push origin feat/validate-agent-pr
 ```
+
+Open a PR from `feat/validate-agent-pr` into `main`.
 
 > **Important:** Adding this workflow file requires human review per the CODEOWNERS rule for `.github/workflows/**`. Open a PR and have a human approve it before merging. This is intentional — it demonstrates that even adding new governance controls requires platform-enforced oversight.
 
@@ -155,8 +160,10 @@ EOF
 
 git add .github/workflows/pre-merge-guardrail.yml
 git commit -m "Add pre-merge-guardrail workflow (Lab 07)"
-git push origin main
+git push origin feat/pre-merge-guardrail
 ```
+
+Open a PR from `feat/pre-merge-guardrail` into `main` and have a human approve it before merging.
 
 ---
 
@@ -203,8 +210,10 @@ EOF
 
 git add .github/workflows/post-validation-audit.yml
 git commit -m "Add post-validation-audit workflow (Lab 07)"
-git push origin main
+git push origin feat/post-validation-audit
 ```
+
+Open a PR from `feat/post-validation-audit` into `main` and have a human approve it before merging.
 
 ---
 
@@ -229,11 +238,14 @@ After this step, no PR can be merged into `main` unless both workflow jobs pass.
 
 ```bash
 git checkout -b test/protected-path-edit
+# guardrails-check.yml was created in Lab 06; use it to trigger the protected-path check
 echo "# unauthorized edit" >> .github/workflows/guardrails-check.yml
 git add .github/workflows/guardrails-check.yml
 git commit -m "Test: edit protected workflow file"
 git push origin test/protected-path-edit
 ```
+
+> **Prerequisite:** `guardrails-check.yml` must exist from Lab 06. If it does not, substitute any existing file under `.github/workflows/`.
 
 Open a PR from this branch. Observe:
 

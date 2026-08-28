@@ -243,8 +243,9 @@ jobs:
           fi
 
       - name: Attribution check
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          PR_BODY="${{ github.event.pull_request.body }}"
           echo "$PR_BODY" | grep -qi "rationale" || \
             echo "::warning::PR description does not include a rationale section."
 ```
