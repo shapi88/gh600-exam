@@ -39,6 +39,7 @@ Each lab is a standalone, step-by-step guide you can follow in a fresh GitHub re
 | 04 | [Evaluation, Error Analysis & Tuning](tutorials/04-evaluation-lab.md) | Golden scenarios, rubric, versioned prompt results, scope-control and secret-scan workflow |
 | 05 | [Multi-Agent Coordination](tutorials/05-multi-agent-lab.md) | Planner → executor → reviewer → coordinator pipeline with artifact handoffs |
 | 06 | [Guardrails & Accountability](tutorials/06-guardrails-lab.md) | Platform-enforced guardrails, production deployment with approval gate, rollback runbook |
+| 07 | [Agent Hooks & Lifecycle Controls](tutorials/07-agent-hooks-lab.md) | Agent lifecycle hooks, hook-to-platform mapping, hybrid governance model, audit workflows |
 
 ### Evaluation support files
 
@@ -63,6 +64,7 @@ The `evals/` directory contains ready-to-use templates for the evaluation framew
 | 4 | [Evaluation, Error Analysis, and Tuning](topics/04-evaluation-error-analysis-and-tuning.md) | Rubrics, golden scenarios, error categories, prompt iteration |
 | 5 | [Multi-Agent Coordination](topics/05-multi-agent-coordination.md) | Orchestration patterns, handoff contracts, conflict resolution |
 | 6 | [Guardrails and Accountability](topics/06-guardrails-and-accountability.md) | Autonomy levels, approval gates, audit trails, incident response |
+| 7 | [Agent Hooks & Lifecycle Controls](topics/agent-hooks.md) | Hook events, hook vs. platform controls, governance classification, hybrid model |
 | — | [Workflow Diagram](topics/workflow-diagram.md) | Complete lifecycle diagram: all actors, phases, human gates, hard stops, and artifacts |
 | — | [Cheat Sheets](topics/cheat-sheets.md) | All summary tables in one place for rapid review |
 | — | [Resources and Final Exam Strategy](topics/resources.md) | Official docs, practice links, exam strategy tips |
@@ -178,3 +180,4 @@ Each deep-dive file is a companion to its topic. It links every concept to the a
 | 3 | Memory, state, execution control, retries, resumability, observability | 6-8 hrs | Memory strategy table, state diagram, incident playbook for stuck/failed runs |
 | 4 | Evaluation, error analysis, prompt tuning, multi-agent coordination | 8-10 hrs | Eval rubric, failure taxonomy, planner/executor/reviewer workflow examples |
 | 5 | Guardrails, accountability, governance, end-to-end review, mock exam drills | 8-10 hrs | Full mock runbook, 30-question self-test, final cheat sheet |
+| 6 | Agent hooks, lifecycle controls, hook vs. platform governance, hybrid model | 4-6 hrs | Hook-to-platform mapping table, hybrid governance diagram, 5 practice questions |

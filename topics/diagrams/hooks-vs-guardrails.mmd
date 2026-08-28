@@ -1,0 +1,29 @@
+---
+title: Hooks vs. Platform Guardrails — Control Layers
+---
+flowchart TD
+    A([Agent]) --> B{Hook Validation\nadvisory}
+    B -- pass --> C[Pull Request]
+    B -- block --> Z1([Agent stops\nrequests human review])
+    C --> D[GitHub Actions\nvalidate-agent-pr]
+    D -- fail --> Z2([Status check fails\nPR blocked])
+    D -- pass --> E{Branch Protection\nrequired review + status}
+    E -- missing review --> Z3([Merge blocked\npending reviewer])
+    E -- approved --> F{CODEOWNERS\nprotected path?}
+    F -- sensitive path --> G{Required Reviewer\nCODEOWNERS}
+    G -- approved --> H{Environment Approval\nproduction gate}
+    F -- safe path --> H
+    H -- approved --> I([Production Deploy])
+    H -- denied --> Z4([Deployment blocked])
+
+    classDef advisory fill:#fff9c4,stroke:#f9a825,color:#333
+    classDef preventive fill:#e8f5e9,stroke:#388e3c,color:#333
+    classDef detective fill:#e3f2fd,stroke:#1565c0,color:#333
+    classDef terminal fill:#fce4ec,stroke:#c62828,color:#333
+    classDef success fill:#e8f5e9,stroke:#388e3c,color:#333
+
+    class B advisory
+    class D detective
+    class E,F,G,H preventive
+    class Z1,Z2,Z3,Z4 terminal
+    class I success
